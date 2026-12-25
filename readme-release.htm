@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30XX - No Health Damage</title>
+<style>
+:root{color-scheme:light}body{margin:0 auto;padding:32px 6% 60px;max-width:760px;background:#ffffff;color:#243244;font:16px/1.6 "Segoe UI",sans-serif}
+h1,h2{line-height:1.2;color:#172636}h1{border-top:4px solid #00817b;padding-top:24px;margin-bottom:0;font-size:clamp(26px,5vw,39px)}
+h1+p{margin-top:8px;color:#475769}h2{font-size:21px;margin:32px 0 12px;border-bottom:1px solid #d7dfe7;padding-bottom:8px}
+a,code{color:#00675f}code{font:0.94em/1.55 Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#f4f7fa;border-left:3px solid #00817b;padding:15px 20px}li{margin-bottom:7px}
+@media print{body,pre{background:white}body,h1,h2,a,code,h1+p{color:black}}
+</style></head><body><main>
+<h1>30XX - No Health Damage</h1>
+<p>by <strong>eqagunn</strong> - v1.0.0 (2026-12-25)</p>
+<h2>Description</h2>
+<p>Prevents incoming hits from reducing player health in 30XX. The plugin sends positive damage through the game's zero-damage path and leaves healing unchanged. It does not refill missing health. Scripted deaths and health costs handled elsewhere may still apply.</p>
+<h2>Installation</h2>
+<ol>
+<li>Close the game and open the folder containing <code>30XX.exe</code>.</li>
+<li>If you already have a working x64 ASI loader, keep it. Otherwise, download <a href="https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases">Ultimate ASI Loader x64</a> separately and place it beside the executable as <code>dinput8.dll</code>. Avoid overwriting an existing DLL.</li>
+<li>Copy <code>30XXNoHealthDamage.asi</code> and <code>30XXNoHealthDamage.ini</code> from the Windows release into the same folder.</li>
+<li>Launch the game. The patch is enabled by default.</li>
+</ol>
+<h2>Configuration</h2>
+<p>Edit <code>30XXNoHealthDamage.ini</code> and restart the game. If the INI is missing, the plugin creates it with the following defaults when the folder is writable.</p>
+<pre><code class="language-ini">[Patches]
+NoHealthDamage=true
+
+[Misc]
+LogFile=false
+</code></pre>
+<ul>
+<li><strong>NoHealthDamage</strong> — Set to <code>false</code> to restore normal damage.</li>
+<li><strong>LogFile</strong> — Set to <code>true</code> to write the settings and patch result to <code>30XXNoHealthDamage.log</code> beside the ASI. Each logged launch replaces the previous log.</li>
+</ul>
+<h2>Compatibility</h2>
+<p>For offline play on Windows x64. The plugin scans the running game for one matching damage routine. If the pattern is missing or ambiguous, the plugin skips the patch. The executable on disk stays unchanged.</p>
+<p>The checked executable imports <code>dinput8.dll</code>, <code>xinput1_3.dll</code> and <code>d3d9.dll</code>. These are potential loader names. Use only one.</p>
+<h2>Uninstallation</h2>
+<p>Close the game and remove <code>30XXNoHealthDamage.asi</code>, <code>30XXNoHealthDamage.ini</code> and the optional log. Keep the loader if other plugins use it.</p>
+<h2>Credits</h2>
+<p><a href="https://github.com/ThirteenAG/Ultimate-ASI-Loader">Ultimate ASI Loader</a> by ThirteenAG is available separately.</p>
+<h2>License</h2>
+<p>MIT License. See the included <a href="LICENSE">LICENSE</a> file.</p>
+</main></body></html>
